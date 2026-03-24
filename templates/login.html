@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Mental Health Companion</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.login-wrapper {
+  display: flex;
+  width: 900px;
+  height: 550px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.left-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #5f72be, #9b23ea);
+  color: white;
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.left-panel h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.left-panel p {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.right-panel {
+  flex: 1;
+  background: white;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.right-panel h2 {
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #333;
+}
+
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #764ba2;
+  outline: none;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+}
+
+.divider {
+  text-align: center;
+  margin: 20px 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.social-login {
+  display: flex;
+  justify-content: space-between;
+}
+
+.social-btn {
+  flex: 1;
+  padding: 10px;
+  margin: 0 5px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #f8f9fa;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.social-btn:hover {
+  background: #e9ecef;
+}
+
+.register-link {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.register-link a {
+  color: #764ba2;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.error-msg {
+  color: red;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+  <!-- LEFT SIDE -->
+  <div class="left-panel">
+    <h1>Mental Health Companion</h1>
+    <p>
+      A smart emotional awareness platform designed to help you
+      understand your feelings, track mood patterns,
+      and improve mental well-being.
+    </p>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="right-panel">
+
+    <h2>Login to Your Account</h2>
+
+    {% if error %}
+      <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/login">
+      <div class="input-group">
+        <input type="text" name="username" placeholder="Username" required>
+      </div>
+
+      <div class="input-group">
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="divider">OR</div>
+
+    <div class="social-login">
+      <button class="social-btn">Google</button>
+      <button class="social-btn">Microsoft</button>
+    </div>
+
+    <div class="register-link">
+      Don’t have an account? <a href="/register">Create one</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

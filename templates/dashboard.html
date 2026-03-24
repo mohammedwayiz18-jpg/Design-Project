@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+  font-family:Arial;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  padding:30px;
+  color:white;
+}
+
+.navbar{
+  margin-bottom:20px;
+}
+
+.navbar a{
+  text-decoration:none;
+  margin-right:15px;
+  padding:8px 15px;
+  border-radius:20px;
+  background:white;
+  color:#764ba2;
+  font-weight:bold;
+}
+
+.card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(20px);
+  padding:25px;
+  border-radius:20px;
+  margin-bottom:30px;
+}
+
+textarea{
+  width:100%;
+  height:100px;
+  border-radius:10px;
+  padding:10px;
+  border:none;
+}
+
+button{
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(90deg,#ff4e50,#f9d423);
+  color:white;
+  cursor:pointer;
+}
+
+.meter{
+  height:20px;
+  background:rgba(255,255,255,0.3);
+  border-radius:20px;
+  margin-top:10px;
+  overflow:hidden;
+}
+
+.meter-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ff4e50,#f9d423);
+  transition:width 1s ease-in-out;
+}
+
+iframe{
+  border-radius:15px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Welcome {{ session.username }}</h2>
+
+<div class="navbar">
+  <a href="/dashboard">Dashboard</a>
+  <a href="/profile">Profile</a>
+  <a href="/history">History</a>
+  <a href="/logout">Logout</a>
+</div>
+
+<!-- INPUT SECTION -->
+<div class="card">
+<form method="POST">
+<textarea name="text" placeholder="Share your thoughts..."></textarea>
+<br>
+<button type="submit">Analyze</button>
+</form>
+</div>
+
+{% if result %}
+<div class="card">
+
+<h3>Emotion: {{ result.emotion }}</h3>
+
+<!-- EMOTION METER -->
+<h4>Emotional Intensity</h4>
+<div class="meter">
+  <div class="meter-fill" id="meterFill"></div>
+</div>
+<p>{{ result.intensity }}%</p>
+
+<h4>AI Insight</h4>
+<p>{{ result.ai_summary }}</p>
+
+<h4>Recommended Actions</h4>
+<ul>
+{% for d in result.do %}
+<li>{{ d }}</li>
+{% endfor %}
+</ul>
+
+<h4>Avoid</h4>
+<ul>
+{% for d in result.dont %}
+<li>{{ d }}</li>
+{% endfor %}
+</ul>
+
+<!-- MUSIC SELECTOR -->
+<h4>Select Music Mood</h4>
+<select onchange="changeMusic(this.value)">
+<option value="">-- Choose Category --</option>
+<option value="calm">Calm</option>
+<option value="motivation">Motivation</option>
+<option value="focus">Focus</option>
+<option value="happy">Happy</option>
+</select>
+
+<div id="musicContainer">
+{% for song in result.songs %}
+<iframe width="300" height="170" src="{{ song }}" frameborder="0" allowfullscreen></iframe>
+{% endfor %}
+</div>
+
+</div>
+{% endif %}
+
+<!-- TREND GRAPH -->
+<div class="card">
+<h3>Emotion Trend Over Time</h3>
+<canvas id="emotionChart"></canvas>
+</div>
+
+<script>
+// Animate Meter
+{% if result %}
+window.onload=function(){
+  document.getElementById("meterFill").style.width="{{ result.intensity }}%";
+}
+{% endif %}
+
+// Chart.js
+const ctx = document.getElementById('emotionChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: {{ chart_labels|tojson }},
+        datasets: [{
+            label: 'Emotional Intensity',
+            data: {{ chart_values|tojson }},
+            borderColor: '#f9d423',
+            backgroundColor: 'rgba(255,255,255,0.2)',
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                min: 0,
+                max: 100
+            }
+        }
+    }
+});
+
+// Music Selector
+function changeMusic(category){
+    let musicMap = {
+        calm: ["https://www.youtube.com/embed/5qap5aO4i9A"],
+        motivation: ["https://www.youtube.com/embed/ZXsQAXx_ao0"],
+        focus: ["https://www.youtube.com/embed/jfKfPfyJRdk"],
+        happy: ["https://www.youtube.com/embed/ZbZSe6N_BXs"]
+    };
+
+    let container = document.getElementById("musicContainer");
+    container.innerHTML = "";
+
+    if(musicMap[category]){
+        musicMap[category].forEach(function(link){
+            container.innerHTML += `<iframe width="300" height="170" src="${link}" frameborder="0" allowfullscreen></iframe>`;
+        });
+    }
+}
+</script>
+
+</body>
+</html>
+<script src="/static/script.js"></script>
